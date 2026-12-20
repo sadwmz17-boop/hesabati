@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142d3a">
+<meta name="description" content="حساباتي: إدارة الديون والمحافظ والسداد">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>حساباتي | إدارة الديون</title>
+<style>
+:root{--bg:#f3f6f7;--surface:#fff;--ink:#172c36;--muted:#71818a;--line:#e4ebee;--navy:#183746;--navy2:#254f60;--green:#16845a;--greenbg:#e8f5ee;--red:#c84c4c;--redbg:#fff0ef;--amber:#a96a13;--amberbg:#fff5e4;--shadow:0 10px 30px #1837460c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;font-size:14px;padding-bottom:90px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(135deg,#142d3a,#244e5d);color:white;padding:22px 18px 24px;border-radius:0 0 25px 25px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:#ffffff1a;display:grid;place-items:center;font-size:22px}.brand b{font-size:17px}.brand small{display:block;color:#c0d1d7;margin-top:3px;font-size:11px}
+.topdate{font-size:11px;color:#d0dfe3;text-align:left}
+.total-label{font-size:12px;color:#c0d1d7;margin-top:24px}.total-row{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-top:5px}.total-row strong{font-size:26px;letter-spacing:.2px}.total-row span{font-size:11px;color:#c0d1d7}
+.wrap{max-width:760px;margin:auto;padding:0 15px}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-1px;padding-top:15px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow);min-width:0}.stat .label{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.stat strong{display:block;font-size:17px;margin-top:9px;overflow-wrap:anywhere}.stat small{font-size:10px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 11px}.section-head h2{font-size:15px;margin:0}.link{border:0;background:none;color:var(--navy2);font-size:12px;font-weight:bold}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:1px solid var(--line);background:white;border-radius:14px;padding:13px 8px;text-align:center;color:var(--ink);box-shadow:var(--shadow)}.action .ico{font-size:20px;display:block;margin-bottom:7px}.action b{font-size:11px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow);margin-top:12px}.muted{color:var(--muted);font-size:11px}.record{border:1px solid var(--line);border-radius:13px;padding:13px;margin-top:9px}.recordtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.recordtop b{font-size:13px}.pill{font-size:10px;border-radius:30px;padding:5px 9px;white-space:nowrap}.paid{background:var(--greenbg);color:var(--green)}.unpaid{background:var(--redbg);color:var(--red)}.partial{background:var(--amberbg);color:var(--amber)}
+.moneyrow{display:flex;justify-content:space-between;gap:8px;margin-top:10px;font-size:11px}.moneyrow b{font-size:12px}.progress{height:5px;background:#edf1f2;border-radius:8px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--green);border-radius:8px}.btnrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.btn{border:1px solid var(--line);background:#f8fafb;color:var(--ink);padding:8px 10px;border-radius:9px;font-size:11px}.btn.primary{background:var(--navy);border-color:var(--navy);color:white}.btn.danger{color:var(--red)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}.nav{border:0;background:none;color:#829099;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;min-width:54px}.nav span{font-size:19px}.nav.active{color:var(--navy);font-weight:bold}
+.page{display:none}.page.active{display:block}.field{margin-top:12px}.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:#fbfcfc;border-radius:10px;padding:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus,.search:focus{border-color:#7194a1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}.submit{width:100%;border:0;border-radius:11px;background:var(--navy);color:white;padding:13px;margin-top:17px;font-weight:bold}
+.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}.filter{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.chip{border:1px solid var(--line);border-radius:25px;background:white;padding:8px 12px;font-size:11px;white-space:nowrap}.chip.active{background:var(--navy);color:white;border-color:var(--navy)}
+.modal{position:fixed;inset:0;background:#10232dcc;z-index:10;display:none;align-items:end;justify-content:center;padding:12px}.modal.open{display:flex}.sheet{background:white;color:var(--ink);border-radius:20px 20px 14px 14px;padding:18px;width:100%;max-width:520px;max-height:88vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h3{font-size:16px;margin:0}.close{border:0;background:#f0f3f4;border-radius:9px;padding:7px 10px}
+.toast{position:fixed;bottom:85px;left:15px;right:15px;max-width:500px;margin:auto;background:#183746;color:white;padding:12px 15px;border-radius:12px;z-index:20;text-align:center;display:none;font-size:12px}
+.notice{background:#f1f6f7;color:#647781;border-radius:11px;padding:11px;font-size:11px;line-height:1.7;margin-top:12px}
+@media(min-width:600px){.top{border-radius:0 0 28px 28px;padding-left:max(18px,calc((100% - 730px)/2));padding-right:max(18px,calc((100% - 730px)/2))}.quick{grid-template-columns:repeat(4,1fr)}.modal{align-items:center}.sheet{border-radius:20px}}
+
+/* الإصدار 2.1: تحسينات الواجهة */
+:root{--bg:#f4f6f8;--surface:#fff;--ink:#172b35;--muted:#71808a;--line:#e5eaee;--navy:#163b4a;--navy2:#286176;--green:#16845a;--red:#c84c4c;--amber:#a96a13;--shadow:0 8px 24px rgba(20,48,61,.07)}
+body{background:linear-gradient(180deg,#edf3f5 0,#f7f8fa 280px);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.top{background:radial-gradient(circle at 85% 0%,#397184 0,transparent 35%),linear-gradient(145deg,#102d3a,#1d4c5d 70%,#28596a);padding-top:calc(22px + env(safe-area-inset-top));box-shadow:0 12px 30px rgba(18,54,68,.16)}
+.logo{border:1px solid #ffffff25;background:#ffffff18;box-shadow:inset 0 1px 0 #ffffff20}
+.stat,.panel,.action{border-radius:18px;box-shadow:0 7px 22px rgba(24,55,70,.055);transition:transform .18s ease,box-shadow .18s ease}
+.stat{padding:15px;border-color:#e8edf0}.stat strong{font-size:18px;letter-spacing:-.25px}
+.section-head{margin-top:25px}.section-head h2{font-size:15px;font-weight:750}
+.action{padding:15px 9px;border-color:#e8edf0}.action .ico{width:38px;height:38px;border-radius:13px;background:#edf4f6;display:grid;place-items:center;margin:0 auto 8px}
+.record{border-radius:16px;background:#fff;border-color:#e8edf0;padding:14px;box-shadow:0 4px 14px rgba(24,55,70,.035)}
+.recordtop b{font-size:14px}.pill{font-weight:700;padding:6px 10px}
+.btn{border-radius:11px;padding:9px 12px;font-weight:650}
+.btn.primary,.submit{background:linear-gradient(135deg,#173c4b,#286176);box-shadow:0 5px 13px rgba(27,72,89,.15)}
+.submit{border-radius:13px;padding:14px}
+.field input,.field select,.field textarea,.search{border-radius:12px;background:#fbfcfd;border-color:#e5ebef;padding:13px}
+.field label{font-weight:650;color:#52636c}
+.bottom{padding-top:11px;background:rgba(255,255,255,.94);box-shadow:0 -5px 24px rgba(24,55,70,.055)}
+.nav{font-weight:600}.nav.active{color:#1d596c}
+.toast{border-radius:15px;box-shadow:0 10px 30px rgba(12,38,49,.2);padding:14px 16px;line-height:1.6}
+.top-actions{display:flex;align-items:center;gap:9px}
+.bell{position:relative;border:1px solid #ffffff35;background:#ffffff17;color:white;width:39px;height:39px;border-radius:13px;font-size:18px}
+.bell-count{position:absolute;top:-5px;left:-5px;min-width:17px;height:17px;padding:0 4px;border-radius:20px;background:#e05c56;color:white;font-size:10px;font-weight:800;display:grid;place-items:center;border:2px solid #1b4655}
+.notice-item{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.notice-icon{width:37px;height:37px;flex:0 0 37px;border-radius:13px;background:#edf4f6;display:grid;place-items:center;font-size:18px}
+.notice-item.unread .notice-icon{background:#e6f2f5}
+.notice-item b{font-size:12px}.notice-item p{margin:5px 0 0;font-size:11px;line-height:1.7;color:var(--muted)}
+.notice-item small{display:block;margin-top:5px;color:#98a4aa;font-size:10px}
+.notice-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+@media(hover:hover){.action:hover,.stat:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(24,55,70,.09)}}
+
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="topline"><div class="brand"><div class="logo">📒</div><div><b>حساباتي</b><small>إدارة الديون والمحافظ</small></div></div><div class="top-actions"><button class="bell" onclick="showPage('notifications')" aria-label="الإشعارات">🔔<span class="bell-count" id="noticeCount" style="display:none">0</span></button><div class="topdate" id="today"></div></div></div>
+ <div class="total-label">إجمالي المبالغ المتبقية</div>
+ <div class="total-row"><strong id="heroBalance">0</strong><span>كل عملة مستقلة</span></div>
+</header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="quick">
+  <div class="stat"><div class="label">🔴 المتبقي باليمني</div><strong id="remainY">0 ر.ي</strong><small>ريال يمني</small></div>
+  <div class="stat"><div class="label">🔴 المتبقي بالسعودي</div><strong id="remainS">0 ر.س</strong><small>ريال سعودي</small></div>
+  <div class="stat"><div class="label">🟢 المسدد باليمني</div><strong id="paidY">0 ر.ي</strong><small>ريال يمني</small></div>
+  <div class="stat"><div class="label">🟢 المسدد بالسعودي</div><strong id="paidS">0 ر.س</strong><small>ريال سعودي</small></div>
+ </div>
+ <div class="grid2" style="margin-top:12px">
+  <div class="stat"><div class="label">⛔ ديون متأخرة</div><strong id="overdueCount">0</strong><small>تجاوزت موعد السداد</small></div>
+  <div class="stat"><div class="label">🗓️ ديون مستحقة اليوم</div><strong id="dueTodayCount">0</strong><small>موعدها اليوم</small></div>
+ </div>
+ <div class="section-head"><h2>تحتاج متابعة</h2></div><div id="dueAlerts"></div>
+ <div class="section-head"><h2>اختصارات سريعة</h2></div>
+ <div class="actions">
+  <button class="action" onclick="showPage('add')"><span class="ico">➕</span><b>إضافة دين</b></button>
+  <button class="action" onclick="showPage('private')"><span class="ico">🔐</span><b>الدين الخاص</b></button>
+  <button class="action" onclick="showPage('public')"><span class="ico">👥</span><b>الدين العام</b></button>
+ </div>
+ <div class="section-head"><h2>آخر الحسابات</h2><button class="link" onclick="showPage('all')">عرض الكل ←</button></div>
+ <div id="recent"></div>
+ <div class="panel"><div class="section-head" style="margin:0 0 10px"><h2>ملخص الحسابات</h2></div><div id="summary" class="muted"></div></div>
+</section>
+
+<section id="add" class="page">
+ <div class="section-head"><h2>تسجيل دين جديد</h2></div>
+ <div class="panel"><form id="debtForm">
+  <div class="field"><label>اسم الشخص *</label><input id="name" required placeholder="الاسم الكامل"></div>
+  <div class="grid2">
+   <div class="field"><label>رقم الهاتف</label><input id="phone" inputmode="tel" placeholder="رقم الهاتف"></div>
+   <div class="field"><label>القسم</label><select id="kind"><option value="private">الدين الخاص</option><option value="public">الدين العام</option></select></div>
+   <div class="field"><label>محفظة جيب</label><input id="jeeb" placeholder="رقم المحفظة"></div>
+   <div class="field"><label>محفظة أخرى</label><input id="wallet" placeholder="اسم أو رقم المحفظة"></div>
+   <div class="field"><label>المبلغ *</label><input id="amount" type="number" min=".01" step=".01" required placeholder="0.00"></div>
+   <div class="field"><label>العملة</label><select id="currency"><option value="YER">ريال يمني</option><option value="SAR">ريال سعودي</option></select></div>
+   <div class="field"><label>تاريخ الدين</label><input id="date" type="date" required></div>
+   <div class="field"><label>موعد السداد</label><input id="due" type="date"></div>
+   <div class="field full"><label>ملاحظات</label><textarea id="notes" rows="2" placeholder="أي تفاصيل إضافية"></textarea></div>
+  </div>
+  <button class="submit">حفظ الدين</button>
+ </form></div>
+</section>
+
+<section id="private" class="page"><div class="section-head"><h2>الدين الخاص</h2></div><div id="privateList"></div></section>
+<section id="public" class="page"><div class="section-head"><h2>الدين العام</h2></div><div id="publicList"></div></section>
+<section id="all" class="page"><div class="section-head"><h2>كل الحسابات</h2></div><input class="search" id="search" placeholder="ابحث بالاسم أو رقم الهاتف أو المرجع"><div class="filter" style="margin-top:10px"><button class="chip active" data-filter="all">الكل</button><button class="chip" data-filter="unpaid">غير مسدد</button><button class="chip" data-filter="partial">جزئي</button><button class="chip" data-filter="paid">مسدد</button></div><div id="allList"></div></section>
+<section id="reports" class="page">
+ <div class="section-head"><h2>التقارير المالية</h2></div>
+ <div class="quick">
+  <div class="stat"><div class="label">إجمالي الحسابات</div><strong id="countAll">0</strong></div>
+  <div class="stat"><div class="label">مسددة بالكامل</div><strong id="countPaid">0</strong></div>
+  <div class="stat"><div class="label">سداد جزئي</div><strong id="countPart">0</strong></div>
+  <div class="stat"><div class="label">غير مسددة</div><strong id="countUnpaid">0</strong></div>
+ </div>
+ <div class="panel"><h3 style="margin:0 0 12px;font-size:14px">ملخص الأقسام</h3><div id="bySection"></div></div>
+ <div class="panel"><h3 style="margin:0 0 12px;font-size:14px">سجل آخر الدفعات</h3><div id="payments"></div></div>
+</section>
+<section id="backup" class="page">
+ <div class="section-head"><h2>الإعدادات والنسخ الاحتياطي</h2></div>
+ <div class="panel"><h3 style="font-size:14px;margin:0 0 8px">حماية بياناتك</h3><p class="muted" style="line-height:1.8">تُحفظ البيانات على هذا الجهاز دون الحاجة للإنترنت بعد تثبيت التطبيق وفتحه أول مرة. أنشئ نسخة احتياطية بانتظام، خصوصاً قبل تغيير الجهاز أو حذف بيانات المتصفح.</p>
+ <button class="btn" id="enableNotices" style="width:100%;margin-bottom:10px">🔔 تفعيل تنبيهات التطبيق</button><div class="muted" id="noticeStatus">التنبيهات المحلية تظهر عند فتح التطبيق بعد منح الإذن.</div><button class="submit" id="export">تنزيل نسخة احتياطية</button>
+ <div class="field"><label>اختيار ملف نسخة احتياطية</label><input type="file" id="importFile" accept=".json,application/json"></div><button class="btn" style="width:100%;margin-top:10px" id="import">استعادة نسخة احتياطية</button>
+ <div class="notice">النسخة الحالية تحفظ البيانات محلياً على هذا الجهاز. التنبيهات عند فتح التطبيق محلية؛ أما التنبيهات اليومية أثناء إغلاقه فتحتاج خدمة Push مجدولة واتصالاً بالإنترنت. لا تشارك ملفات النسخ الاحتياطية لأنها قد تحتوي على بيانات مالية.</div>
+ </div>
+ <div class="panel"><h3 style="font-size:14px;margin:0 0 8px">عن التطبيق</h3><div class="muted">حساباتي • الإصدار 2.1.0<br>إدارة مستقلة للريال اليمني والسعودي، مع تسجيل دفعات جزئية وسجل زمني.</div></div>
+</section>
+<section id="notifications" class="page">
+ <div class="section-head"><h2>مركز الإشعارات</h2><button class="link" onclick="markAllRead()">تحديد الكل كمقروء</button></div>
+ <div class="panel">
+  <div class="muted" style="line-height:1.8">هنا تظهر تنبيهات حساباتك وسجل السداد، مع عبارات دعاء لطيفة عند تسجيل الدفعات.</div>
+  <div id="noticeList"></div>
+  <div class="notice-actions"><button class="btn" onclick="clearNotices()">مسح سجل الإشعارات</button><button class="btn" onclick="showPage('backup')">إعدادات التنبيهات</button></div>
+ </div>
+</section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-page="home"><span>⌂</span>الرئيسية</button>
+ <button class="nav" data-page="all"><span>▤</span>الحسابات</button>
+ <button class="nav" data-page="add"><span>＋</span>إضافة</button>
+ <button class="nav" data-page="reports"><span>▥</span>التقارير</button>
+ <button class="nav" data-page="backup"><span>⚙</span>الإعدادات</button>
+</nav>
+<div class="modal" id="modal"><div class="sheet"><div class="sheethead"><h3 id="modalTitle"></h3><button class="close" onclick="closeModal()">إغلاق ✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),KEY='hesabati_data_v1';
+let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(data))data=[]}catch(e){data=[]}
+let filter='all';
+
+const NOTICE_KEY='hesabati_notices_v1';
+let notices=[];try{notices=JSON.parse(localStorage.getItem(NOTICE_KEY)||'[]');if(!Array.isArray(notices))notices=[]}catch(e){notices=[]}
+const saveNotices=()=>localStorage.setItem(NOTICE_KEY,JSON.stringify(notices.slice(0,100)));
+function pushNotice(title,body,icon='🔔'){
+ const item={id:'N'+Date.now()+Math.random().toString(36).slice(2,5),title,body,icon,date:new Date().toISOString(),read:false};
+ notices.unshift(item);notices=notices.slice(0,100);saveNotices();renderNotices();
+ if('Notification'in window && Notification.permission==='granted'){
+  try{if(navigator.serviceWorker?.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'icon-192.png',badge:'icon-192.png',tag:item.id})).catch(()=>{})}else new Notification(title,{body,icon:'icon-192.png'})}catch(e){}
+ }
+}
+function renderNotices(){
+ const unread=notices.filter(n=>!n.read).length, badge=$('noticeCount');
+ if(badge){badge.textContent=unread>9?'9+':unread;badge.style.display=unread?'grid':'none'}
+ const list=$('noticeList');if(!list)return;
+ list.innerHTML=notices.length?notices.map(n=>`<div class="notice-item ${n.read?'':'unread'}"><div class="notice-icon">${esc(n.icon||'🔔')}</div><div style="min-width:0;flex:1"><b>${esc(n.title)}</b><p>${esc(n.body)}</p><small>${new Date(n.date).toLocaleString('ar')}</small></div>${n.read?'':'<span class="pill partial">جديد</span>'}</div>`).join(''):'<div class="empty">لا توجد إشعارات حتى الآن. ستظهر هنا تحديثات السداد والحسابات 🌿</div>';
+}
+window.markAllRead=()=>{notices.forEach(n=>n.read=true);saveNotices();renderNotices();toast('تم تحديد الإشعارات كمقروءة')};
+window.clearNotices=()=>{if(!confirm('مسح سجل الإشعارات؟'))return;notices=[];saveNotices();renderNotices();toast('تم مسح الإشعارات')};
+
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+const money=(n,c)=>fmt(n)+(c==='SAR'?' ر.س':' ر.ي');
+const save=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const paid=d=>(d.payments||[]).reduce((a,p)=>a+Number(p.amount),0);
+const left=d=>Math.max(0,Number(d.amount)-paid(d));
+const status=d=>left(d)<.000001?'paid':paid(d)>0?'partial':'unpaid';
+const ref=()=> 'HS-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2600)}
+window.showPage=p=>{document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render();window.scrollTo(0,0)};
+document.querySelectorAll('.nav').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('today').textContent=new Date().toLocaleDateString('ar',{year:'numeric',month:'long',day:'numeric'});
+$('date').value=today();
+function isOverdue(d){return !!d.due && d.due<today() && left(d)>0}
+function isDueToday(d){return !!d.due && d.due===today() && left(d)>0}
+function card(d){let st=status(d),p=paid(d),r=left(d),pct=Math.min(100,p/Math.max(1,Number(d.amount))*100);let label=st==='paid'?'مسدد بالكامل':st==='partial'?'سداد جزئي':'غير مسدد';let dueLabel=isOverdue(d)?' · متأخر':isDueToday(d)?' · مستحق اليوم':d.due?' · الاستحقاق '+esc(d.due):'';let phone=String(d.phone||'').replace(/[^0-9+]/g,'');let msg=encodeURIComponent(`السلام عليكم ${d.name}، نذكّرك بالمبلغ المتبقي ${money(r,d.currency)}، وكان موعد السداد ${d.due||'غير محدد'}. نرجو التواصل لتنسيق السداد. شكراً لك.`);let wa=phone?`<button class="btn" onclick="whatsapp('${encodeURIComponent(phone)}','${msg}')">واتساب</button>`:'';
+return `<article class="record"><div class="recordtop"><b>${esc(d.name)}</b><span class="pill ${st}">${label}</span></div><div class="muted" style="margin-top:6px">مرجع ${esc(d.id)} · ${d.kind==='private'?'خاص':'عام'} · ${esc(d.date)}${dueLabel}</div><div class="moneyrow"><span>المبلغ الأصلي</span><b>${money(d.amount,d.currency)}</b></div><div class="moneyrow"><span>المسدد</span><b style="color:var(--green)">${money(p,d.currency)}</b></div><div class="moneyrow"><span>المتبقي</span><b style="color:${r?'var(--red)':'var(--green)'}">${money(r,d.currency)}</b></div><div class="progress"><i style="width:${pct}%"></i></div><div class="muted" style="margin-top:8px">الهاتف: ${esc(d.phone||'غير مسجل')} · جيب: ${esc(d.jeeb||'غير مسجل')}</div><div class="btnrow">${r>0?`<button class="btn primary" onclick="pay('${d.id}')">＋ سداد</button>`:''}<button class="btn" onclick="details('${d.id}')">كشف الحساب</button><button class="btn" onclick="edit('${d.id}')">تعديل</button>${wa}<button class="btn danger" onclick="del('${d.id}')">حذف</button></div></article>`}
+function list(items,id){$(id).innerHTML=items.length?items.slice().sort((a,b)=>b.created-a.created).map(card).join(''):'<div class="empty">لا توجد حسابات مسجلة حتى الآن.</div>'}
+function sum(cur,fn){return data.filter(d=>d.currency===cur).reduce((a,d)=>a+fn(d),0)}
+function render(){
+$('remainY').textContent=money(sum('YER',left),'YER');$('remainS').textContent=money(sum('SAR',left),'SAR');$('paidY').textContent=money(sum('YER',paid),'YER');$('paidS').textContent=money(sum('SAR',paid),'SAR');
+$('heroBalance').textContent=money(sum('YER',left),'YER')+'  |  '+money(sum('SAR',left),'SAR');
+list(data.slice(-4),'recent');let overdue=data.filter(isOverdue).sort((a,b)=>a.due.localeCompare(b.due));let dueToday=data.filter(isDueToday);$('overdueCount').textContent=overdue.length;$('dueTodayCount').textContent=dueToday.length;$('dueAlerts').innerHTML=(overdue.length||dueToday.length)?[...dueToday,...overdue].map(card).join(''):'<div class="empty">لا توجد ديون متأخرة أو مستحقة اليوم 🎉</div>';list(data.filter(d=>d.kind==='private'),'privateList');list(data.filter(d=>d.kind==='public'),'publicList');
+let q=($('search').value||'').toLowerCase();list(data.filter(d=>(filter==='all'||status(d)===filter)&&[d.name,d.phone,d.id,d.jeeb].some(v=>String(v||'').toLowerCase().includes(q))),'allList');
+let counts={paid:0,partial:0,unpaid:0};data.forEach(d=>counts[status(d)]++);
+$('countAll').textContent=data.length;$('countPaid').textContent=counts.paid;$('countPart').textContent=counts.partial;$('countUnpaid').textContent=counts.unpaid;
+$('summary').innerHTML=`عدد الحسابات: <b>${data.length}</b><br>مسدد بالكامل: <b style="color:var(--green)">${counts.paid}</b> · جزئي: <b style="color:var(--amber)">${counts.partial}</b> · غير مسدد: <b style="color:var(--red)">${counts.unpaid}</b>`;
+$('bySection').innerHTML=['private','public'].map(k=>{let a=data.filter(d=>d.kind===k);return `<div class="record"><b>${k==='private'?'الدين الخاص':'الدين العام'}</b><div class="moneyrow"><span>متبقي يمني</span><b>${money(a.filter(d=>d.currency==='YER').reduce((s,d)=>s+left(d),0),'YER')}</b></div><div class="moneyrow"><span>متبقي سعودي</span><b>${money(a.filter(d=>d.currency==='SAR').reduce((s,d)=>s+left(d),0),'SAR')}</b></div></div>`}).join('');
+let history=data.flatMap(d=>(d.payments||[]).map(p=>({...p,name:d.name,currency:d.currency}))).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,15);
+$('payments').innerHTML=history.length?history.map(p=>`<div class="moneyrow"><span>${esc(p.name)}<small class="muted" style="display:block">${esc(p.date)} · ${esc(p.method)}</small></span><b style="color:var(--green)">${money(p.amount,p.currency)}</b></div>`).join(''):'<div class="empty">لا توجد دفعات مسجلة.</div>';
+}
+$('debtForm').onsubmit=e=>{e.preventDefault();let amount=Number($('amount').value);if(!Number.isFinite(amount)||amount<=0)return toast('أدخل مبلغاً صحيحاً');let d={id:ref(),name:$('name').value.trim(),phone:$('phone').value.trim(),kind:$('kind').value,jeeb:$('jeeb').value.trim(),wallet:$('wallet').value.trim(),amount,currency:$('currency').value,date:$('date').value||today(),due:$('due').value,notes:$('notes').value.trim(),payments:[],created:Date.now()};if(!d.name)return toast('الاسم مطلوب');data.push(d);save();pushNotice('تم تسجيل حساب جديد',`أُضيف حساب ${d.name} بمبلغ ${money(d.amount,d.currency)}. اللهم بارك في الحقوق وأعن على أدائها.`,'📒');e.target.reset();$('date').value=today();showPage(d.kind);toast('تم تسجيل الدين بنجاح')};
+function modal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.add('open')}
+window.closeModal=()=>$('modal').classList.remove('open');
+$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+const get=id=>data.find(d=>d.id===id);
+window.pay=id=>{let d=get(id);modal('تسجيل دفعة',`<div class="notice">الاسم: <b>${esc(d.name)}</b><br>المتبقي: <b>${money(left(d),d.currency)}</b></div><div class="field"><label>المبلغ المدفوع</label><input id="pamount" type="number" min=".01" max="${left(d)}" step=".01" placeholder="المبلغ"></div><div class="field"><label>تاريخ السداد</label><input id="pdate" type="date" value="${today()}"></div><div class="field"><label>طريقة الدفع</label><select id="pmethod"><option>نقداً</option><option>محفظة جيب</option><option>محفظة أخرى</option><option>تحويل</option></select></div><div class="field"><label>ملاحظة</label><input id="pnote"></div><button class="submit" id="pconfirm">تأكيد السداد</button>`);$('pconfirm').onclick=()=>{let n=Number($('pamount').value);if(!Number.isFinite(n)||n<=0||n>left(d)+.000001)return toast('تحقق من المبلغ');d.payments.push({amount:n,date:$('pdate').value||today(),method:$('pmethod').value,note:$('pnote').value,created:Date.now()});save();let remaining=left(d);if(remaining<.000001){pushNotice('اكتمل سداد الحساب',`تم استلام كامل مبلغ ${d.name}. الحمد لله الذي بنعمته تتم الصالحات. اللهم بارك للطرفين واخلف عليهما خيراً.`,'🎉')}else{pushNotice('تم تسجيل دفعة',`تم استلام ${money(n,d.currency)} من ${d.name}، والمتبقي ${money(remaining,d.currency)}. بارك الله في رزقك، ووفّق الجميع لأداء الحقوق.`,'💚')}closeModal();render();toast('تم تسجيل الدفعة بنجاح')}}
+window.details=id=>{let d=get(id),h=d.payments.map((p,i)=>`<div class="record"><div class="moneyrow"><span>${esc(p.date)}<small class="muted" style="display:block">${esc(p.method)} ${esc(p.note||'')}</small></span><b style="color:var(--green)">${money(p.amount,d.currency)}</b></div><div class="btnrow"><button class="btn" onclick="editPayment('${d.id}',${i})">تعديل الدفعة</button><button class="btn danger" onclick="deletePayment('${d.id}',${i})">حذف الدفعة</button></div></div>`).join('')||'<div class="empty">لا توجد دفعات حتى الآن.</div>';modal('كشف حساب '+d.name,`<div class="notice">المرجع: ${esc(d.id)}<br>الهاتف: ${esc(d.phone||'غير مسجل')}<br>جيب: ${esc(d.jeeb||'غير مسجل')}<br>المحفظة الأخرى: ${esc(d.wallet||'غير مسجل')}<br>موعد السداد: ${esc(d.due||'غير محدد')}<br>ملاحظات: ${esc(d.notes||'لا توجد')}</div><div class="moneyrow"><span>الأصل</span><b>${money(d.amount,d.currency)}</b></div><div class="moneyrow"><span>المسدد</span><b style="color:var(--green)">${money(paid(d),d.currency)}</b></div><div class="moneyrow"><span>المتبقي</span><b style="color:var(--red)">${money(left(d),d.currency)}</b></div><h4>سجل الدفعات</h4>${h}`)};
+window.editPayment=(id,i)=>{let d=get(id),p=d.payments[i];modal('تعديل الدفعة',`<div class="field"><label>المبلغ</label><input id="epa" type="number" min=".01" step=".01" value="${Number(p.amount)}"></div><div class="field"><label>تاريخ السداد</label><input id="epd" type="date" value="${esc(p.date)}"></div><div class="field"><label>طريقة الدفع</label><input id="epm" value="${esc(p.method||'')}"></div><div class="field"><label>ملاحظة</label><input id="epn" value="${esc(p.note||'')}"></div><button class="submit" id="eps">حفظ الدفعة</button>`);$('eps').onclick=()=>{let n=Number($('epa').value),other=paid(d)-Number(p.amount);if(!Number.isFinite(n)||n<=0||other+n>Number(d.amount)+.000001)return toast('مجموع الدفعات يتجاوز المبلغ الأصلي');Object.assign(p,{amount:n,date:$('epd').value||p.date,method:$('epm').value,note:$('epn').value});save();pushNotice('تم تعديل دفعة',`تم تحديث دفعة ${d.name}.`,'✏️');closeModal();details(id);render();toast('تم تعديل الدفعة')}};
+window.deletePayment=(id,i)=>{let d=get(id);if(!confirm('حذف هذه الدفعة من السجل؟'))return;d.payments.splice(i,1);save();pushNotice('تم حذف دفعة',`تم حذف دفعة من سجل ${d.name}.`,'🗑️');details(id);render();toast('تم حذف الدفعة')}
+window.edit=id=>{let d=get(id);modal('تعديل الحساب',`<div class="field"><label>الاسم</label><input id="en" value="${esc(d.name)}"></div><div class="field"><label>الهاتف</label><input id="ep" value="${esc(d.phone)}"></div><div class="field"><label>محفظة جيب</label><input id="ej" value="${esc(d.jeeb)}"></div><div class="field"><label>المحفظة الأخرى</label><input id="ew" value="${esc(d.wallet)}"></div><div class="field"><label>القسم</label><select id="ek"><option value="private" ${d.kind==='private'?'selected':''}>خاص</option><option value="public" ${d.kind==='public'?'selected':''}>عام</option></select></div><div class="grid2"><div class="field"><label>المبلغ الأصلي</label><input id="ea" type="number" min=".01" step=".01" value="${Number(d.amount)}"></div><div class="field"><label>العملة</label><select id="ec"><option value="YER" ${d.currency==='YER'?'selected':''}>ريال يمني</option><option value="SAR" ${d.currency==='SAR'?'selected':''}>ريال سعودي</option></select></div><div class="field"><label>تاريخ الدين</label><input id="edt" type="date" value="${esc(d.date||'')}"></div><div class="field"><label>موعد السداد</label><input id="ed" type="date" value="${esc(d.due||'')}"></div></div><div class="field"><label>ملاحظات</label><textarea id="em">${esc(d.notes)}</textarea></div><div class="notice">إذا غيّرت العملة، ستتغير عملة عرض الدفعات المسجلة لهذا الحساب أيضاً. تأكد أن المبالغ المدفوعة من نفس العملة.</div><button class="submit" id="es">حفظ التعديل</button>`);$('es').onclick=()=>{let amount=Number($('ea').value);if(!$('en').value.trim())return toast('الاسم مطلوب');if(!Number.isFinite(amount)||amount<=0||amount+0.000001<paid(d))return toast('المبلغ يجب أن يكون صحيحاً ولا يقل عن مجموع الدفعات');Object.assign(d,{name:$('en').value.trim(),phone:$('ep').value,jeeb:$('ej').value,wallet:$('ew').value,kind:$('ek').value,amount,currency:$('ec').value,date:$('edt').value||d.date,due:$('ed').value,notes:$('em').value});save();pushNotice('تم تحديث الحساب',`تم حفظ تعديلات حساب ${d.name}.`,'✏️');closeModal();render();toast('تم تحديث الحساب')}}
+window.del=id=>{if(!confirm('حذف الحساب وجميع دفعاته نهائياً؟'))return;let removed=get(id);data=data.filter(d=>d.id!==id);save();pushNotice('تم حذف حساب',`تم حذف حساب ${removed?.name||''} من السجل.`,'🗑️');render();toast('تم حذف الحساب')};
+$('search').oninput=render;document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('export').onclick=()=>{let blob=new Blob([JSON.stringify({app:'hesabati',version:1,debts:data},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hesabati-backup-'+today()+'.json';a.click();URL.revokeObjectURL(a.href);toast('تم تنزيل النسخة الاحتياطية')};
+$('import').onclick=()=>{let f=$('importFile').files[0];if(!f)return toast('اختر ملفاً أولاً');let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),arr=Array.isArray(x)?x:x.debts;if(!Array.isArray(arr)||!arr.every(d=>d.id&&d.name&&Number(d.amount)>0&&Array.isArray(d.payments)))throw 0;if(!confirm('سيتم استبدال البيانات الحالية. هل تريد المتابعة؟'))return;data=arr;save();render();toast('تمت الاستعادة')}catch(e){toast('الملف غير صالح')}};r.readAsText(f)};
+
+window.whatsapp=(phone,msg)=>{let num=decodeURIComponent(phone).replace(/[^0-9]/g,'');if(num.length===9&&num.startsWith('7'))num='967'+num;if(num.length===10&&num.startsWith('05'))num='966'+num.slice(1);if(!num)return toast('رقم الهاتف غير صالح');window.open('https://wa.me/'+num+'?text='+msg,'_blank','noopener')};
+async function enableNotices(){if(!('Notification' in window)){toast('هذا المتصفح لا يدعم الإشعارات');return}let permission=await Notification.requestPermission();$('noticeStatus').textContent=permission==='granted'?'تم تفعيل إذن التنبيهات على هذا الجهاز.':'لم يتم منح إذن الإشعارات.';if(permission==='granted')notifyDue()}
+function notifyDue(){if(!('Notification' in window)||Notification.permission!=='granted')return;let overdue=data.filter(isOverdue).length,due=data.filter(isDueToday).length;if(!overdue&&!due)return;let msg=[];if(overdue)msg.push(`${overdue} دين متأخر`);if(due)msg.push(`${due} دين مستحق اليوم`);if(navigator.serviceWorker?.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification('حساباتي: تذكير بالمواعيد',{body:msg.join('، '),icon:'icon-192.png',badge:'icon-192.png',tag:'hesabati-due-'+today()})).catch(()=>new Notification('حساباتي: تذكير بالمواعيد',{body:msg.join('، ')}))}else new Notification('حساباتي: تذكير بالمواعيد',{body:msg.join('، ')})}
+$('enableNotices').onclick=enableNotices;
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){navigator.serviceWorker.register('./sw.js?v=2.1.0').catch(()=>{})}
+if('Notification' in window && Notification.permission==='granted'){notifyDue()}
+render();renderNotices();
+})();
+</script>
+</body></html>
